@@ -117,7 +117,9 @@ $phoneNormalized = preg_replace('/[\s\-]+/', '', $phoneRaw) ?? '';
 $email = trim((string)($input['email'] ?? ''));
 $unitType = trim((string)($input['unitType'] ?? ''));
 $sakani = trim((string)($input['sakani'] ?? ''));
+$message = trim((string)($input['message'] ?? ''));
 $marketingConsent = filter_var($input['marketingConsent'] ?? false, FILTER_VALIDATE_BOOLEAN);
+$accuracyConfirmed = filter_var($input['accuracyConfirmed'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
 $fullNameLen = str_len($fullName);
 if ($fullNameLen < 3 || $fullNameLen > 120) {
@@ -147,8 +149,13 @@ if ($sakani !== 'نعم' && $sakani !== 'لا') {
     respond(422, ['ok' => false, 'error' => 'يرجى تحديد ما إذا كنت من مستفيدي برنامج سكني (نعم أو لا).']);
 }
 
-if (!$marketingConsent) {
-    respond(422, ['ok' => false, 'error' => 'يرجى الموافقة على شرط التواصل قبل إرسال الطلب.']);
+$messageWords = $message === '' ? [] : (preg_split('/\s+/u', $message, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+if (count($messageWords) > 400 || str_len($message) > 5000) {
+    respond(422, ['ok' => false, 'error' => 'يجب ألا تتجاوز الرسالة 400 كلمة.']);
+}
+
+if (!$marketingConsent || !$accuracyConfirmed) {
+    respond(422, ['ok' => false, 'error' => 'يرجى الموافقة على جميع شروط التواصل وصحة البيانات قبل إرسال الطلب.']);
 }
 
 // التأكد من توفر إضافة pdo_pgsql
@@ -217,20 +224,28 @@ try {
             email VARCHAR(150) NOT NULL,
             unit_type VARCHAR(80),
             sakani_beneficiary VARCHAR(10) NOT NULL,
+            message TEXT,
             marketing_consent BOOLEAN NOT NULL DEFAULT FALSE,
+            accuracy_confirmed BOOLEAN NOT NULL DEFAULT FALSE,
             project_name VARCHAR(80) NOT NULL DEFAULT 'بريدة فيو',
             created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )"
     );
 
-    // ترقية آمنة في حال كان الجدول موجوداً مسبقاً بدون عمود الموافقة
+    // ترقية آمنة في حال كان الجدول موجوداً مسبقاً بدون الأعمدة الجديدة
     $pdo->exec(
         'ALTER TABLE interest_leads ADD COLUMN IF NOT EXISTS marketing_consent BOOLEAN NOT NULL DEFAULT FALSE'
     );
+    $pdo->exec(
+        'ALTER TABLE interest_leads ADD COLUMN IF NOT EXISTS message TEXT'
+    );
+    $pdo->exec(
+        'ALTER TABLE interest_leads ADD COLUMN IF NOT EXISTS accuracy_confirmed BOOLEAN NOT NULL DEFAULT FALSE'
+    );
 
     $stmt = $pdo->prepare(
-        'INSERT INTO interest_leads (full_name, phone, email, unit_type, sakani_beneficiary, marketing_consent, project_name)
-         VALUES (:full_name, :phone, :email, :unit_type, :sakani, :marketing_consent, :project_name)
+        'INSERT INTO interest_leads (full_name, phone, email, unit_type, sakani_beneficiary, message, marketing_consent, accuracy_confirmed, project_name)
+         VALUES (:full_name, :phone, :email, :unit_type, :sakani, :message, :marketing_consent, :accuracy_confirmed, :project_name)
          RETURNING id'
     );
 
@@ -243,7 +258,13 @@ try {
         $stmt->bindValue(':unit_type', null, PDO::PARAM_NULL);
     }
     $stmt->bindValue(':sakani', $sakani, PDO::PARAM_STR);
+    if ($message !== '') {
+        $stmt->bindValue(':message', $message, PDO::PARAM_STR);
+    } else {
+        $stmt->bindValue(':message', null, PDO::PARAM_NULL);
+    }
     $stmt->bindValue(':marketing_consent', true, PDO::PARAM_BOOL);
+    $stmt->bindValue(':accuracy_confirmed', true, PDO::PARAM_BOOL);
     $stmt->bindValue(':project_name', 'بريدة فيو', PDO::PARAM_STR);
     $stmt->execute();
 
