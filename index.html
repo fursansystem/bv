@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بريدة فيو | مجتمع سكني</title>
-    
+
     <!-- خط Cairo من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -87,6 +89,7 @@
             transform: translateY(24px);
             transition: opacity 0.7s ease-out, transform 0.7s ease-out;
         }
+
         .fade-up.visible {
             opacity: 1;
             transform: translateY(0);
@@ -101,7 +104,7 @@
         }
 
         /* تخصيص أزرار اختيار سكني */
-        .sakani-radio:checked + label {
+        .sakani-radio:checked+label {
             background-color: var(--primary);
             color: var(--on-primary);
             border-color: var(--primary);
@@ -112,13 +115,16 @@
         ::-webkit-scrollbar {
             width: 8px;
         }
+
         ::-webkit-scrollbar-track {
             background: var(--bg);
         }
+
         ::-webkit-scrollbar-thumb {
             background: var(--accent);
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: var(--primary);
         }
@@ -137,6 +143,7 @@
             justify-content: center;
             color: var(--glow);
         }
+
         .bv-pin-project::before {
             content: '';
             position: absolute;
@@ -146,16 +153,26 @@
             opacity: 0.7;
             animation: bvPulse 2s ease-out infinite;
         }
+
         @keyframes bvPulse {
-            0% { transform: scale(0.8); opacity: 0.85; }
-            100% { transform: scale(1.6); opacity: 0; }
+            0% {
+                transform: scale(0.8);
+                opacity: 0.85;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
         }
+
         @media (prefers-reduced-motion: reduce) {
             .bv-pin-project::before {
                 animation: none;
                 opacity: 0.35;
             }
         }
+
         .bv-pin-landmark {
             width: 28px;
             height: 28px;
@@ -172,12 +189,14 @@
             box-shadow: 0 4px 12px rgba(44, 58, 69, 0.35);
             transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
         }
+
         .bv-pin-landmark:hover,
         .bv-pin-landmark.is-active {
             background: var(--accent);
             color: var(--on-accent);
             transform: scale(1.18);
         }
+
         .leaflet-popup-content-wrapper {
             background: var(--primary-dark);
             color: var(--on-primary);
@@ -187,27 +206,33 @@
             border-radius: 14px;
             box-shadow: 0 12px 28px rgba(35, 29, 26, 0.45);
         }
+
         .leaflet-popup-tip {
             background: var(--primary-dark);
         }
+
         .leaflet-popup-content {
             margin: 12px 14px;
             line-height: 1.5;
         }
+
         .leaflet-container a.leaflet-popup-close-button {
             color: rgba(250, 246, 239, 0.75);
             left: 6px;
             right: auto;
         }
+
         .leaflet-container a.leaflet-popup-close-button:hover {
             color: var(--glow);
         }
+
         .leaflet-control-zoom {
             border: 1px solid rgba(205, 191, 174, 0.25) !important;
             border-radius: 12px !important;
             overflow: hidden;
             box-shadow: 0 6px 18px rgba(35, 29, 26, 0.3) !important;
         }
+
         .leaflet-control-zoom a {
             background: rgba(44, 58, 69, 0.92) !important;
             color: var(--on-primary) !important;
@@ -216,10 +241,12 @@
             height: 34px !important;
             line-height: 34px !important;
         }
+
         .leaflet-control-zoom a:hover {
             background: var(--primary) !important;
             color: var(--glow) !important;
         }
+
         .leaflet-control-attribution {
             font-size: 10px !important;
             background: rgba(62, 33, 22, 0.72) !important;
@@ -227,25 +254,31 @@
             border-radius: 6px 0 0 0;
             padding: 2px 6px !important;
         }
+
         .leaflet-control-attribution a {
             color: var(--glow) !important;
         }
+
         .landmark-card.active-landmark {
             border-color: rgba(204, 162, 116, 0.85);
             background-color: rgba(250, 246, 239, 0.14);
         }
     </style>
 </head>
+
 <body class="antialiased selection:bg-accent selection:text-onAccent">
 
     <!-- 1. الشريط العلوي (Navbar) -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-glass/90 backdrop-blur-md border-b border-borderWarm/20">
+    <header id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-glass/90 backdrop-blur-md border-b border-borderWarm/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- الشعار -->
                 <a href="#hero" class="flex items-center gap-3 group">
-                    <div class="w-12 h-12 rounded-xl bg-bg border border-accent/50 p-1.5 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-                        <img src="New Fursan Logo Top 2.png" alt="شعار فرسان النماء" class="w-full h-full object-contain">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-bg border border-accent/50 p-1.5 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <img src="New Fursan Logo Top 2.png" alt="شعار فرسان النماء"
+                            class="w-full h-full object-contain">
                     </div>
                     <div class="flex flex-col">
                         <span class="text-onPrimary font-extrabold text-xl tracking-wide leading-none">بريدة فيو</span>
@@ -263,11 +296,13 @@
 
                 <!-- زر سجل اهتمامك + زر القائمة للجوال -->
                 <div class="flex items-center gap-3">
-                    <a href="#register" class="hidden sm:inline-flex items-center gap-2 bg-accent hover:bg-accentHover text-onAccent font-bold text-sm px-6 py-2.5 rounded-full shadow-lg shadow-accent/30 transition-all hover:-translate-y-0.5">
+                    <a href="#register"
+                        class="hidden sm:inline-flex items-center gap-2 bg-accent hover:bg-accentHover text-onAccent font-bold text-sm px-6 py-2.5 rounded-full shadow-lg shadow-accent/30 transition-all hover:-translate-y-0.5">
                         <span>سجل اهتمامك</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </a>
-                    <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2 rounded-lg text-onPrimary hover:bg-onPrimary/10 transition-colors">
+                    <button id="mobile-menu-btn" aria-label="القائمة"
+                        class="md:hidden p-2 rounded-lg text-onPrimary hover:bg-onPrimary/10 transition-colors">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
@@ -280,7 +315,9 @@
             <a href="#units" class="block text-onPrimary/90 hover:text-glow font-semibold py-2">الوحدات السكنية</a>
             <a href="#location" class="block text-onPrimary/90 hover:text-glow font-semibold py-2">الموقع والمعالم</a>
             <a href="#partners" class="block text-onPrimary/90 hover:text-glow font-semibold py-2">الشركاء</a>
-            <a href="#register" class="block text-center bg-accent hover:bg-accentHover text-onAccent font-bold py-3 rounded-xl mt-2">سجل اهتمامك الآن</a>
+            <a href="#register"
+                class="block text-center bg-accent hover:bg-accentHover text-onAccent font-bold py-3 rounded-xl mt-2">سجل
+                اهتمامك الآن</a>
         </div>
     </header>
 
@@ -288,12 +325,9 @@
     <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
         <!-- صورة خلفية مع تدرج داكن -->
         <div class="absolute inset-0 z-0">
-            <img 
-                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80" 
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80"
                 onerror="this.src='https://placehold.co/1920x1080/5E3423/FFD495?text=Modern+Saudi+Residential+Community'"
-                alt="مجتمع بريدة فيو السكني" 
-                class="w-full h-full object-cover object-center scale-105"
-            >
+                alt="مجتمع بريدة فيو السكني" class="w-full h-full object-cover object-center scale-105">
             <div class="absolute inset-0 bg-gradient-to-b from-primaryDark/85 via-primary/75 to-glass/90"></div>
         </div>
 
@@ -303,7 +337,8 @@
 
         <!-- محتوى القسم الرئيسي -->
         <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-16">
-            <div class="inline-flex items-center gap-2 bg-glass/60 backdrop-blur-md border border-glow/40 text-glow px-5 py-2 rounded-full text-sm font-semibold mb-8">
+            <div
+                class="inline-flex items-center gap-2 bg-glass/60 backdrop-blur-md border border-glow/40 text-glow px-5 py-2 rounded-full text-sm font-semibold mb-8">
                 <span class="w-2 h-2 rounded-full bg-glow animate-pulse"></span>
                 <span>ضمن مشاريع البيع على الخارطة • برنامج سكني</span>
             </div>
@@ -314,15 +349,18 @@
             </h1>
 
             <p class="text-lg sm:text-xl text-onPrimary/85 max-w-3xl mx-auto leading-relaxed mb-10 font-light">
-                اكتشف مجتمعاً سكنياً يضم فللاً فاخرة، دبلكسات، تاون هاوس، ووحدات منفصلة وسط مساحات خضراء واسعة وبنية تحتية ذكية تضمن لك ولعائلتك الخصوصية والأمان.
+                اكتشف مجتمعاً سكنياً يضم فللاً فاخرة، دبلكسات، تاون هاوس، ووحدات منفصلة وسط مساحات خضراء واسعة وبنية
+                تحتية ذكية تضمن لك ولعائلتك الخصوصية والأمان.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#register" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-accent hover:bg-accentHover text-onAccent font-bold text-lg px-9 py-4 rounded-2xl shadow-xl shadow-accent/25 transition-all hover:-translate-y-1">
+                <a href="#register"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-accent hover:bg-accentHover text-onAccent font-bold text-lg px-9 py-4 rounded-2xl shadow-xl shadow-accent/25 transition-all hover:-translate-y-1">
                     <i data-lucide="file-signature" class="w-5 h-5"></i>
                     <span>سجل اهتمامك الآن</span>
                 </a>
-                <a href="#units" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-onPrimary/10 hover:bg-onPrimary/20 backdrop-blur-md border border-borderWarm/40 text-onPrimary font-bold text-lg px-9 py-4 rounded-2xl transition-all hover:-translate-y-1">
+                <a href="#units"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-onPrimary/10 hover:bg-onPrimary/20 backdrop-blur-md border border-borderWarm/40 text-onPrimary font-bold text-lg px-9 py-4 rounded-2xl transition-all hover:-translate-y-1">
                     <i data-lucide="layout-grid" class="w-5 h-5"></i>
                     <span>استكشف الوحدات</span>
                 </a>
@@ -330,7 +368,8 @@
         </div>
 
         <!-- مؤشر التمرير للأسفل -->
-        <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-onPrimary/70 hover:text-glow transition-colors animate-bounce">
+        <a href="#about"
+            class="absolute bottom-8 left-1/2 -translate-x-1/2 text-onPrimary/70 hover:text-glow transition-colors animate-bounce">
             <i data-lucide="chevron-down" class="w-8 h-8"></i>
         </a>
     </section>
@@ -339,7 +378,7 @@
     <section id="about" class="py-20 lg:py-28 bg-bg relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
+
                 <!-- النص التعريفي -->
                 <div class="lg:col-span-6 space-y-6 fade-up">
                     <div class="inline-flex items-center gap-2 text-link font-bold text-sm tracking-wide">
@@ -350,7 +389,9 @@
                         رؤية عمرانية متكاملة صُممت لترتقي بجودة الحياة
                     </h2>
                     <p class="text-muted text-lg leading-relaxed">
-                        مشروع تطوير عقاري سكني ضمن مشروع الإسكان بمدينة بريدة، تقوم شركة فرسان النماء المحدودة بتطويره، ويشمل تطوير أعمال البنية التحتية الداخلية والخارجية، وتطوير وبناء الوحدات السكنية وبيعها وتسليمها للمستفيدين وفق الخطط والتصاميم المعتمدة.
+                        مشروع تطوير عقاري سكني ضمن مشروع الإسكان بمدينة بريدة، تقوم شركة فرسان النماء المحدودة بتطويره،
+                        ويشمل تطوير أعمال البنية التحتية الداخلية والخارجية، وتطوير وبناء الوحدات السكنية وبيعها
+                        وتسليمها للمستفيدين وفق الخطط والتصاميم المعتمدة.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
@@ -363,7 +404,9 @@
                             <div class="text-xs text-muted mt-1 font-medium">وحدة سكنية</div>
                         </div>
                         <div class="bg-accent text-onAccent p-5 rounded-2xl text-center shadow-lg">
-                            <div class="text-2xl sm:text-3xl font-black inline-flex items-center justify-center gap-1.5"><span>150</span><span>-</span><span>290</span></div>
+                            <div
+                                class="text-2xl sm:text-3xl font-black inline-flex items-center justify-center gap-1.5">
+                                <span>150</span><span>-</span><span>290</span></div>
                             <div class="text-xs text-onAccent/85 mt-1 font-medium">م² مساحة الوحدات</div>
                         </div>
                     </div>
@@ -372,13 +415,12 @@
                 <!-- صورة المجسم -->
                 <div class="lg:col-span-6 fade-up">
                     <div class="relative rounded-3xl overflow-hidden shadow-2xl">
-                        <img 
-                            src="المجسم.jpeg" 
+                        <img src="المجسم.jpeg"
                             onerror="this.src='https://placehold.co/800x500/5E3423/FAF6EF?text=Architectural+Design'"
-                            alt="مجسم مشروع بريدة فيو السكني" 
-                            class="w-full h-80 sm:h-[420px] object-cover object-[50%_70%]"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-primaryDark/80 via-primaryDark/25 to-transparent flex items-end p-6">
+                            alt="مجسم مشروع بريدة فيو السكني"
+                            class="w-full h-80 sm:h-[420px] object-cover object-[50%_70%]">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-primaryDark/80 via-primaryDark/25 to-transparent flex items-end p-6">
                             <p class="text-onPrimary font-bold text-lg">تصاميم مستوحاة من الهوية الوطنية بلمسة عصرية</p>
                         </div>
                     </div>
@@ -398,8 +440,10 @@
                     <span class="w-8 h-0.5 bg-accent"></span>
                 </div>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-primary">أنواع الوحدات السكنية</h2>
-                <p class="text-muted text-lg mt-4">اختر النموذج السكني الذي يناسب عائلتك من بين أربعة أنواع بتصاميم عصرية مدروسة.</p>
-                <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-primary text-onPrimary border border-accent/40 rounded-2xl px-6 py-3.5 shadow-lg mt-8">
+                <p class="text-muted text-lg mt-4">اختر النموذج السكني الذي يناسب عائلتك من بين أربعة أنواع بتصاميم
+                    عصرية مدروسة.</p>
+                <div
+                    class="inline-flex flex-wrap items-center justify-center gap-3 bg-primary text-onPrimary border border-accent/40 rounded-2xl px-6 py-3.5 shadow-lg mt-8">
                     <div class="w-9 h-9 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
                         <i data-lucide="maximize-2" class="w-4 h-4"></i>
                     </div>
@@ -409,62 +453,74 @@
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                
+
                 <!-- 1. فلل (Villas) -->
-                <div class="group bg-card rounded-3xl p-7 border border-borderWarm/70 hover:border-accent shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center fade-up">
+                <div
+                    class="group bg-card rounded-3xl p-7 border border-borderWarm/70 hover:border-accent shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center fade-up">
                     <div>
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-glow transition-colors flex items-center justify-center mb-5">
+                        <div
+                            class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-glow transition-colors flex items-center justify-center mb-5">
                             <i data-lucide="home" class="w-7 h-7"></i>
                         </div>
                         <h3 class="text-xl font-extrabold text-primary">فلل فاخرة</h3>
                         <p class="text-xs text-link font-bold mt-1 mb-6">Villas</p>
                     </div>
-                    <button onclick="selectUnitAndScroll('فلل (Villas)')" class="w-full bg-primary hover:bg-accent text-onPrimary hover:text-onAccent font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
+                    <button onclick="selectUnitAndScroll('فلل (Villas)')"
+                        class="w-full bg-primary hover:bg-accent text-onPrimary hover:text-onAccent font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
                         <span>سجل اهتمامك بهذا النوع</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </button>
                 </div>
 
                 <!-- 2. دبلكس (Duplex) -->
-                <div class="group bg-card rounded-3xl p-7 border border-borderWarm/70 hover:border-accent shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center fade-up">
+                <div
+                    class="group bg-card rounded-3xl p-7 border border-borderWarm/70 hover:border-accent shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center fade-up">
                     <div>
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-glow transition-colors flex items-center justify-center mb-5">
+                        <div
+                            class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-glow transition-colors flex items-center justify-center mb-5">
                             <i data-lucide="building" class="w-7 h-7"></i>
                         </div>
                         <h3 class="text-xl font-extrabold text-primary">دبلكس</h3>
                         <p class="text-xs text-link font-bold mt-1 mb-6">Duplex</p>
                     </div>
-                    <button onclick="selectUnitAndScroll('دبلكس (Duplex)')" class="w-full bg-primary hover:bg-accent text-onPrimary hover:text-onAccent font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
+                    <button onclick="selectUnitAndScroll('دبلكس (Duplex)')"
+                        class="w-full bg-primary hover:bg-accent text-onPrimary hover:text-onAccent font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
                         <span>سجل اهتمامك بهذا النوع</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </button>
                 </div>
 
                 <!-- 3. تاون هاوس (Townhouse) -->
-                <div class="group bg-card rounded-3xl p-7 border border-borderWarm/70 hover:border-accent shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center fade-up">
+                <div
+                    class="group bg-card rounded-3xl p-7 border border-borderWarm/70 hover:border-accent shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center fade-up">
                     <div>
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-glow transition-colors flex items-center justify-center mb-5">
+                        <div
+                            class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-glow transition-colors flex items-center justify-center mb-5">
                             <i data-lucide="layout-grid" class="w-7 h-7"></i>
                         </div>
                         <h3 class="text-xl font-extrabold text-primary">تاون هاوس</h3>
                         <p class="text-xs text-link font-bold mt-1 mb-6">Townhouse</p>
                     </div>
-                    <button onclick="selectUnitAndScroll('تاون هاوس (Townhouse)')" class="w-full bg-primary hover:bg-accent text-onPrimary hover:text-onAccent font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
+                    <button onclick="selectUnitAndScroll('تاون هاوس (Townhouse)')"
+                        class="w-full bg-primary hover:bg-accent text-onPrimary hover:text-onAccent font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
                         <span>سجل اهتمامك بهذا النوع</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </button>
                 </div>
 
                 <!-- 4. وحدات منفصلة (Detached Units) -->
-                <div class="group bg-card rounded-3xl p-7 border border-borderWarm/70 hover:border-accent shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center fade-up">
+                <div
+                    class="group bg-card rounded-3xl p-7 border border-borderWarm/70 hover:border-accent shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-center fade-up">
                     <div>
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-glow transition-colors flex items-center justify-center mb-5">
+                        <div
+                            class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-glow transition-colors flex items-center justify-center mb-5">
                             <i data-lucide="key-round" class="w-7 h-7"></i>
                         </div>
                         <h3 class="text-xl font-extrabold text-primary">وحدات منفصلة</h3>
                         <p class="text-xs text-link font-bold mt-1 mb-6">Detached Units</p>
                     </div>
-                    <button onclick="selectUnitAndScroll('وحدات منفصلة (Detached Units)')" class="w-full bg-primary hover:bg-accent text-onPrimary hover:text-onAccent font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
+                    <button onclick="selectUnitAndScroll('وحدات منفصلة (Detached Units)')"
+                        class="w-full bg-primary hover:bg-accent text-onPrimary hover:text-onAccent font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
                         <span>سجل اهتمامك بهذا النوع</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </button>
@@ -485,105 +541,148 @@
                 </div>
                 <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">موقع المشروع والمعالم القريبة</h2>
                 <p class="text-onPrimary/80 text-base sm:text-lg leading-relaxed">
-                    يقع مشروع بريدة فيو في حي الإسكان على طريق عثمان بن عفان بمدينة بريدة، مما يمنحك سهولة الوصول إلى أبرز المراكز التجارية والطبية والتعليمية والرياضية في دقائق معدودة.
+                    يقع مشروع بريدة فيو في حي الإسكان على طريق عثمان بن عفان بمدينة بريدة، مما يمنحك سهولة الوصول إلى
+                    أبرز المراكز التجارية والطبية والتعليمية والرياضية في دقائق معدودة.
                 </p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-                
+
                 <!-- قائمة المعالم القريبة -->
                 <div class="lg:col-span-5 flex flex-col justify-between gap-3.5 fade-up">
-                    <div role="button" tabindex="0" data-landmark="mall" onclick="focusLandmark('mall')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('mall');}" class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
+                    <div role="button" tabindex="0" data-landmark="mall" onclick="focusLandmark('mall')"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('mall');}"
+                        class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
+                            <div
+                                class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
                                 <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                                <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">1</span>
+                                <span
+                                    class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">1</span>
                             </div>
                             <div>
                                 <h4 class="font-bold">المول ومراكز التسوق</h4>
                                 <p class="text-xs text-onPrimary/65 mt-0.5">مراكز تسوق وتموينات يومية قريبة من الحي</p>
                             </div>
                         </div>
-                        <span class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">3 دقائق</span>
+                        <span
+                            class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">3
+                            دقائق</span>
                     </div>
 
-                    <div role="button" tabindex="0" data-landmark="sports" onclick="focusLandmark('sports')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('sports');}" class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
+                    <div role="button" tabindex="0" data-landmark="sports" onclick="focusLandmark('sports')"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('sports');}"
+                        class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
+                            <div
+                                class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
                                 <i data-lucide="trees" class="w-5 h-5"></i>
-                                <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">2</span>
+                                <span
+                                    class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">2</span>
                             </div>
                             <div>
                                 <h4 class="font-bold">مدينة الملك عبدالله الرياضية وحديقة الإسكان</h4>
-                                <p class="text-xs text-onPrimary/65 mt-0.5">مرافق رياضية وحدائق عائلية على بُعد خطوات</p>
+                                <p class="text-xs text-onPrimary/65 mt-0.5">مرافق رياضية وحدائق عائلية على بُعد خطوات
+                                </p>
                             </div>
                         </div>
-                        <span class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">4 دقائق</span>
+                        <span
+                            class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">4
+                            دقائق</span>
                     </div>
 
-                    <div role="button" tabindex="0" data-landmark="hospital" onclick="focusLandmark('hospital')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('hospital');}" class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
+                    <div role="button" tabindex="0" data-landmark="hospital" onclick="focusLandmark('hospital')"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('hospital');}"
+                        class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
+                            <div
+                                class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
                                 <i data-lucide="hospital" class="w-5 h-5"></i>
-                                <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">3</span>
+                                <span
+                                    class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">3</span>
                             </div>
                             <div>
                                 <h4 class="font-bold">مستشفى القصيم الوطني والولادة والأطفال</h4>
-                                <p class="text-xs text-onPrimary/65 mt-0.5">رعاية صحية متكاملة ومستشفيات تخصصية قريبة</p>
+                                <p class="text-xs text-onPrimary/65 mt-0.5">رعاية صحية متكاملة ومستشفيات تخصصية قريبة
+                                </p>
                             </div>
                         </div>
-                        <span class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">4 دقائق</span>
+                        <span
+                            class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">4
+                            دقائق</span>
                     </div>
 
-                    <div role="button" tabindex="0" data-landmark="schools" onclick="focusLandmark('schools')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('schools');}" class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
+                    <div role="button" tabindex="0" data-landmark="schools" onclick="focusLandmark('schools')"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('schools');}"
+                        class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
+                            <div
+                                class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
                                 <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-                                <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">4</span>
+                                <span
+                                    class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">4</span>
                             </div>
                             <div>
                                 <h4 class="font-bold">مدارس حي الإسكان ومجمع الكليات</h4>
-                                <p class="text-xs text-onPrimary/65 mt-0.5">مدارس لجميع المراحل وكليات أكاديمية وتقنية</p>
+                                <p class="text-xs text-onPrimary/65 mt-0.5">مدارس لجميع المراحل وكليات أكاديمية وتقنية
+                                </p>
                             </div>
                         </div>
-                        <span class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">4 دقائق</span>
+                        <span
+                            class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">4
+                            دقائق</span>
                     </div>
 
-                    <div role="button" tabindex="0" data-landmark="airport" onclick="focusLandmark('airport')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('airport');}" class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
+                    <div role="button" tabindex="0" data-landmark="airport" onclick="focusLandmark('airport')"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusLandmark('airport');}"
+                        class="landmark-card cursor-pointer flex-1 flex items-center justify-between gap-3 bg-onPrimary/5 hover:bg-onPrimary/10 border border-borderWarm/20 p-4 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
+                            <div
+                                class="relative w-12 h-12 rounded-xl bg-accent/20 text-glow flex items-center justify-center shrink-0">
                                 <i data-lucide="plane" class="w-5 h-5"></i>
-                                <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">5</span>
+                                <span
+                                    class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary border border-accent text-glow text-[10px] font-extrabold flex items-center justify-center">5</span>
                             </div>
                             <div>
                                 <h4 class="font-bold">مطار الأمير نايف بن عبدالعزيز الدولي</h4>
                                 <p class="text-xs text-onPrimary/65 mt-0.5">وصول سلس عبر المحاور والطرق الرئيسية</p>
                             </div>
                         </div>
-                        <span class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">25 دقيقة</span>
+                        <span
+                            class="bg-accent text-onAccent font-bold text-sm px-3 py-1 rounded-full shrink-0 whitespace-nowrap">25
+                            دقيقة</span>
                     </div>
                 </div>
 
                 <!-- الخريطة التفاعلية -->
                 <div class="lg:col-span-7 flex fade-up">
-                    <div class="w-full bg-onPrimary/10 p-3 rounded-3xl border border-borderWarm/20 shadow-2xl flex flex-col">
-                        <div class="relative isolate z-0 rounded-2xl overflow-hidden w-full flex-1 min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] bg-primaryDark">
-                            <div id="buraidah-map" class="w-full h-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px]"></div>
+                    <div
+                        class="w-full bg-onPrimary/10 p-3 rounded-3xl border border-borderWarm/20 shadow-2xl flex flex-col">
+                        <div
+                            class="relative isolate z-0 rounded-2xl overflow-hidden w-full flex-1 min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] bg-primaryDark">
+                            <div id="buraidah-map"
+                                class="w-full h-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px]"></div>
 
                             <!-- أزرار التحكم بطبقة الخريطة وإعادة التمركز -->
                             <div class="absolute top-3 right-3 z-[900] flex flex-wrap items-center gap-2">
-                                <div class="inline-flex items-center bg-glass/90 backdrop-blur-md border border-borderWarm/25 rounded-xl p-1 shadow-lg">
-                                    <button type="button" id="layer-street-btn" onclick="setMapLayer('street')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-accent text-onAccent">خريطة</button>
-                                    <button type="button" id="layer-satellite-btn" onclick="setMapLayer('satellite')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors text-onPrimary/80 hover:text-glow">قمر صناعي</button>
+                                <div
+                                    class="inline-flex items-center bg-glass/90 backdrop-blur-md border border-borderWarm/25 rounded-xl p-1 shadow-lg">
+                                    <button type="button" id="layer-street-btn" onclick="setMapLayer('street')"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-accent text-onAccent">خريطة</button>
+                                    <button type="button" id="layer-satellite-btn" onclick="setMapLayer('satellite')"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors text-onPrimary/80 hover:text-glow">قمر
+                                        صناعي</button>
                                 </div>
-                                <button type="button" onclick="resetProjectMap()" class="inline-flex items-center gap-1.5 bg-glass/90 hover:bg-primary backdrop-blur-md border border-borderWarm/25 text-onPrimary hover:text-glow text-xs font-bold px-3 py-2 rounded-xl shadow-lg transition-colors">
+                                <button type="button" onclick="resetProjectMap()"
+                                    class="inline-flex items-center gap-1.5 bg-glass/90 hover:bg-primary backdrop-blur-md border border-borderWarm/25 text-onPrimary hover:text-glow text-xs font-bold px-3 py-2 rounded-xl shadow-lg transition-colors">
                                     <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
                                     <span>موقع المشروع</span>
                                 </button>
                             </div>
 
                             <!-- بطاقة معلومات الموقع العائمة -->
-                            <div class="absolute bottom-3.5 right-3.5 left-3.5 sm:left-auto z-[900] bg-primaryDark/95 backdrop-blur-md border border-accent/40 rounded-2xl p-3.5 flex items-center gap-3 shadow-xl">
+                            <div
+                                class="absolute bottom-3.5 right-3.5 left-3.5 sm:left-auto z-[900] bg-primaryDark/95 backdrop-blur-md border border-accent/40 rounded-2xl p-3.5 flex items-center gap-3 shadow-xl">
                                 <div class="w-11 h-11 rounded-xl bg-accent flex items-center justify-center shrink-0">
                                     <i data-lucide="map-pin" class="w-5 h-5 text-onAccent"></i>
                                 </div>
@@ -591,7 +690,9 @@
                                     <h5 class="font-bold text-onPrimary text-sm">مخطط بريدة فيو السكني</h5>
                                     <p class="text-xs text-glow mt-0.5">حي الإسكان • طريق عثمان بن عفان، بريدة</p>
                                 </div>
-                                <a href="https://www.google.com/maps/search/?api=1&amp;query=26.379212,43.935203" target="_blank" rel="noopener noreferrer" class="bg-accent hover:bg-accentHover text-onAccent font-bold text-xs px-3.5 py-2 rounded-xl transition-colors inline-flex items-center gap-1.5 shrink-0">
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=26.379212,43.935203"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="bg-accent hover:bg-accentHover text-onAccent font-bold text-xs px-3.5 py-2 rounded-xl transition-colors inline-flex items-center gap-1.5 shrink-0">
                                     <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                     <span>خرائط Google</span>
                                 </a>
@@ -613,29 +714,39 @@
                     <span>شركاء النجاح</span>
                     <span class="w-8 h-0.5 bg-accent"></span>
                 </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-primary">نخبة من الشركاء المعتمدين</h2>
-                <p class="text-muted mt-3">نتعاون مع أبرز الجهات التطويرية والهندسية والتمويلية لضمان أعلى معايير الجودة.</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-primary">نخبةالشركاء </h2>
+                <p class="text-muted mt-3">نتعاون مع أبرز الجهات التطويرية والهندسية والتمويلية لضمان أعلى معايير
+                    الجودة.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-up">
                 <!-- فرسان النماء -->
-                <div class="group bg-card rounded-3xl p-8 h-44 shadow-sm border border-borderWarm/70 hover:border-accent hover:shadow-lg transition-all flex items-center justify-center">
-                    <img src="New Fursan Logo.png" alt="شعار فرسان النماء" title="فرسان النماء" loading="lazy" class="max-h-28 max-w-[200px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                <div
+                    class="group bg-card rounded-3xl p-8 h-44 shadow-sm border border-borderWarm/70 hover:border-accent hover:shadow-lg transition-all flex items-center justify-center">
+                    <img src="New Fursan Logo.png" alt="شعار فرسان النماء" title="فرسان النماء" loading="lazy"
+                        class="max-h-28 max-w-[200px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105">
                 </div>
 
                 <!-- عمار هوم -->
-                <div class="group bg-card rounded-3xl p-8 h-44 shadow-sm border border-borderWarm/70 hover:border-accent hover:shadow-lg transition-all flex items-center justify-center">
-                    <img src="1111.png" alt="شعار عمار هوم" title="عمار هوم" loading="lazy" class="max-h-28 max-w-[200px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                <div
+                    class="group bg-card rounded-3xl p-8 h-44 shadow-sm border border-borderWarm/70 hover:border-accent hover:shadow-lg transition-all flex items-center justify-center">
+                    <img src="1111.png" alt="شعار عمار هوم" title="عمار هوم" loading="lazy"
+                        class="max-h-28 max-w-[200px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105">
                 </div>
 
                 <!-- الهيئة العامة للعقار -->
-                <div class="group bg-card rounded-3xl p-8 h-44 shadow-sm border border-borderWarm/70 hover:border-accent hover:shadow-lg transition-all flex items-center justify-center">
-                    <img src="_الهيئة 1.jpg" alt="شعار الهيئة العامة للعقار" title="الهيئة العامة للعقار" loading="lazy" class="max-h-28 max-w-[200px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                <div
+                    class="group bg-card rounded-3xl p-8 h-44 shadow-sm border border-borderWarm/70 hover:border-accent hover:shadow-lg transition-all flex items-center justify-center">
+                    <img src="_الهيئة 1.jpg" alt="شعار الهيئة العامة للعقار" title="الهيئة العامة للعقار" loading="lazy"
+                        class="max-h-28 max-w-[200px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105">
                 </div>
 
                 <!-- الوطنية للإسكان (NHC) -->
-                <div class="group bg-card rounded-3xl p-8 h-44 shadow-sm border border-borderWarm/70 hover:border-accent hover:shadow-lg transition-all flex items-center justify-center">
-                    <img src="NHC_Logo_NTLGreen_V_RGB.png" alt="شعار الوطنية للإسكان NHC" title="الوطنية للإسكان (NHC)" loading="lazy" class="max-h-28 max-w-[200px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                <div
+                    class="group bg-card rounded-3xl p-8 h-44 shadow-sm border border-borderWarm/70 hover:border-accent hover:shadow-lg transition-all flex items-center justify-center">
+                    <img src="NHC_Logo_NTLGreen_V_RGB.png" alt="شعار الوطنية للإسكان NHC" title="الوطنية للإسكان (NHC)"
+                        loading="lazy"
+                        class="max-h-28 max-w-[200px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105">
                 </div>
             </div>
         </div>
@@ -645,71 +756,56 @@
     <section id="register" class="py-20 lg:py-28 bg-surface relative">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-card rounded-[2rem] shadow-2xl border border-borderWarm overflow-hidden fade-up">
-                
+
                 <!-- رأس النموذج -->
                 <div class="bg-primary text-onPrimary px-6 sm:px-10 py-8 text-center">
                     <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">سجل اهتمامك الآن</h2>
-                    <p class="text-onPrimary/85 text-sm sm:text-base">اترك بياناتك وسيتواصل معك فريق المبيعات لتقديم كافة التفاصيل والعروض الحصرية.</p>
+                    <p class="text-onPrimary/85 text-sm sm:text-base">اترك بياناتك وسيتواصل معك فريق المبيعات لتقديم
+                        كافة التفاصيل والعروض الحصرية.</p>
                 </div>
 
                 <!-- النموذج -->
                 <form id="interest-form" class="p-6 sm:p-10 space-y-6" novalidate>
                     <!-- حقل مخفي للحماية ضد الروبوتات (Honeypot) -->
-                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" class="hidden"
+                        aria-hidden="true">
                     <div class="grid sm:grid-cols-2 gap-6">
                         <!-- الاسم الكامل -->
                         <div>
-                            <label for="fullName" class="block text-sm font-bold text-primary mb-2">الاسم الكامل <span class="text-reserved">*</span></label>
+                            <label for="fullName" class="block text-sm font-bold text-primary mb-2">الاسم الكامل <span
+                                    class="text-reserved">*</span></label>
                             <div class="relative">
-                                <input 
-                                    type="text" 
-                                    id="fullName" 
-                                    name="fullName" 
-                                    required 
+                                <input type="text" id="fullName" name="fullName" required
                                     placeholder="أدخل اسمك الثلاثي"
-                                    class="w-full bg-bg border border-borderWarm text-ink placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm outline-none transition-all"
-                                >
+                                    class="w-full bg-bg border border-borderWarm text-ink placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm outline-none transition-all">
                             </div>
                         </div>
 
                         <!-- رقم الجوال -->
                         <div>
-                            <label for="phone" class="block text-sm font-bold text-primary mb-2">رقم الجوال <span class="text-reserved">*</span></label>
-                            <input 
-                                type="tel" 
-                                id="phone" 
-                                name="phone" 
-                                required 
-                                dir="ltr"
-                                placeholder="05XXXXXXXX"
-                                class="w-full bg-bg border border-borderWarm text-ink placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm text-right outline-none transition-all"
-                            >
+                            <label for="phone" class="block text-sm font-bold text-primary mb-2">رقم الجوال <span
+                                    class="text-reserved">*</span></label>
+                            <input type="tel" id="phone" name="phone" required dir="ltr" placeholder="05XXXXXXXX"
+                                class="w-full bg-bg border border-borderWarm text-ink placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm text-right outline-none transition-all">
                         </div>
                     </div>
 
                     <div class="grid sm:grid-cols-2 gap-6">
                         <!-- البريد الإلكتروني -->
                         <div>
-                            <label for="email" class="block text-sm font-bold text-primary mb-2">البريد الإلكتروني <span class="text-reserved">*</span></label>
-                            <input 
-                                type="email" 
-                                id="email" 
-                                name="email" 
-                                required 
-                                dir="ltr"
+                            <label for="email" class="block text-sm font-bold text-primary mb-2">البريد الإلكتروني <span
+                                    class="text-reserved">*</span></label>
+                            <input type="email" id="email" name="email" required dir="ltr"
                                 placeholder="name@example.com"
-                                class="w-full bg-bg border border-borderWarm text-ink placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm text-right outline-none transition-all"
-                            >
+                                class="w-full bg-bg border border-borderWarm text-ink placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm text-right outline-none transition-all">
                         </div>
 
                         <!-- نوع الوحدة المفضلة -->
                         <div>
-                            <label for="unitType" class="block text-sm font-bold text-primary mb-2">نوع الوحدة المفضلة <span class="text-muted font-normal">(اختياري)</span></label>
-                            <select 
-                                id="unitType" 
-                                name="unitType"
-                                class="w-full bg-bg border border-borderWarm text-ink focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm outline-none transition-all"
-                            >
+                            <label for="unitType" class="block text-sm font-bold text-primary mb-2">نوع الوحدة المفضلة
+                                <span class="text-muted font-normal">(اختياري)</span></label>
+                            <select id="unitType" name="unitType"
+                                class="w-full bg-bg border border-borderWarm text-ink focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm outline-none transition-all">
                                 <option value="">اختر نوع الوحدة</option>
                                 <option value="فلل (Villas)">فلل (Villas)</option>
                                 <option value="دبلكس (Duplex)">دبلكس (Duplex)</option>
@@ -726,15 +822,19 @@
                         </label>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <input type="radio" id="sakani-yes" name="sakani" value="نعم" class="sr-only sakani-radio" required>
-                                <label for="sakani-yes" class="flex items-center justify-center gap-2 bg-card border-2 border-borderWarm text-ink rounded-xl py-3 px-4 font-bold text-sm cursor-pointer transition-all hover:border-primary">
+                                <input type="radio" id="sakani-yes" name="sakani" value="نعم"
+                                    class="sr-only sakani-radio" required>
+                                <label for="sakani-yes"
+                                    class="flex items-center justify-center gap-2 bg-card border-2 border-borderWarm text-ink rounded-xl py-3 px-4 font-bold text-sm cursor-pointer transition-all hover:border-primary">
                                     <i data-lucide="check" class="w-4 h-4"></i>
                                     <span>نعم</span>
                                 </label>
                             </div>
                             <div>
-                                <input type="radio" id="sakani-no" name="sakani" value="لا" class="sr-only sakani-radio" required>
-                                <label for="sakani-no" class="flex items-center justify-center gap-2 bg-card border-2 border-borderWarm text-ink rounded-xl py-3 px-4 font-bold text-sm cursor-pointer transition-all hover:border-primary">
+                                <input type="radio" id="sakani-no" name="sakani" value="لا" class="sr-only sakani-radio"
+                                    required>
+                                <label for="sakani-no"
+                                    class="flex items-center justify-center gap-2 bg-card border-2 border-borderWarm text-ink rounded-xl py-3 px-4 font-bold text-sm cursor-pointer transition-all hover:border-primary">
                                     <i data-lucide="x" class="w-4 h-4"></i>
                                     <span>لا</span>
                                 </label>
@@ -745,30 +845,26 @@
                     <!-- رسالة أو استفسار المهتم -->
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <label for="message" class="block text-sm font-bold text-primary">رسالتك أو استفسارك <span class="text-muted font-normal">(اختياري • حتى 400 كلمة)</span></label>
-                            <span id="message-word-count" class="text-xs font-semibold text-muted shrink-0">0 / 400 كلمة</span>
+                            <label for="message" class="block text-sm font-bold text-primary">رسالتك أو استفسارك <span
+                                    class="text-muted font-normal">(اختياري • حتى 400 كلمة)</span></label>
+                            <span id="message-word-count" class="text-xs font-semibold text-muted shrink-0">0 / 400
+                                كلمة</span>
                         </div>
-                        <textarea 
-                            id="message" 
-                            name="message" 
-                            rows="4"
+                        <textarea id="message" name="message" rows="4"
                             placeholder="اكتب رسالتك أو أي ملاحظات أو استفسارات حول المشروع..."
-                            class="w-full bg-bg border border-borderWarm text-ink placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm outline-none transition-all resize-y"
-                        ></textarea>
+                            class="w-full bg-bg border border-borderWarm text-ink placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-accent/40 rounded-xl px-4 py-3.5 text-sm outline-none transition-all resize-y"></textarea>
                     </div>
 
                     <!-- رسالة الخطأ -->
-                    <div id="form-error" class="hidden bg-reserved/10 border border-reserved/40 text-reserved text-sm font-semibold px-4 py-3 rounded-xl flex items-center gap-2">
+                    <div id="form-error"
+                        class="hidden bg-reserved/10 border border-reserved/40 text-reserved text-sm font-semibold px-4 py-3 rounded-xl flex items-center gap-2">
                         <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
                         <span id="form-error-text">يرجى تعبئة جميع الحقول المطلوبة بشكل صحيح.</span>
                     </div>
 
                     <!-- زر الإرسال -->
-                    <button 
-                        type="submit" 
-                        id="submit-btn"
-                        class="w-full bg-accent hover:bg-accentHover text-onAccent font-extrabold text-lg py-4 rounded-2xl shadow-lg shadow-accent/30 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
-                    >
+                    <button type="submit" id="submit-btn"
+                        class="w-full bg-accent hover:bg-accentHover text-onAccent font-extrabold text-lg py-4 rounded-2xl shadow-lg shadow-accent/30 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0">
                         <span id="submit-btn-text">إرسال طلب الاهتمام</span>
                         <i data-lucide="send" class="w-5 h-5"></i>
                     </button>
@@ -776,12 +872,14 @@
 
                 <!-- رسالة التأكيد بعد الإرسال -->
                 <div id="form-success" class="hidden p-10 text-center space-y-4">
-                    <div class="w-20 h-20 mx-auto rounded-full bg-available/15 text-available flex items-center justify-center">
+                    <div
+                        class="w-20 h-20 mx-auto rounded-full bg-available/15 text-available flex items-center justify-center">
                         <i data-lucide="check-circle-2" class="w-12 h-12"></i>
                     </div>
                     <h3 class="text-2xl font-extrabold text-primary">تم استلام طلبك بنجاح!</h3>
                     <p id="success-summary" class="text-muted max-w-md mx-auto leading-relaxed"></p>
-                    <button onclick="resetForm()" class="inline-flex items-center gap-2 text-link hover:text-primary font-bold hover:underline pt-2">
+                    <button onclick="resetForm()"
+                        class="inline-flex items-center gap-2 text-link hover:text-primary font-bold hover:underline pt-2">
                         <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                         <span>تسجيل طلب جديد</span>
                     </button>
@@ -798,13 +896,16 @@
                 <!-- الشعار والوصف -->
                 <div>
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-bg border border-accent/50 p-1.5 flex items-center justify-center shadow-md">
-                            <img src="New Fursan Logo Top 2.png" alt="شعار فرسان النماء" class="w-full h-full object-contain">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-bg border border-accent/50 p-1.5 flex items-center justify-center shadow-md">
+                            <img src="New Fursan Logo Top 2.png" alt="شعار فرسان النماء"
+                                class="w-full h-full object-contain">
                         </div>
                         <span class="font-extrabold text-xl">بريدة فيو</span>
                     </div>
                     <p class="text-onPrimary/75 text-sm leading-relaxed">
-                        مجتمع سكني يجسد رؤية المملكة في جودة الحياة، يوفر فللاً ودبلكسات وتاون هاوس ووحدات منفصلة بتصاميم عصرية فاخرة.
+                        مجتمع سكني يجسد رؤية المملكة في جودة الحياة، يوفر فللاً ودبلكسات وتاون هاوس ووحدات منفصلة
+                        بتصاميم عصرية فاخرة.
                     </p>
                 </div>
 
@@ -814,7 +915,8 @@
                     <ul class="space-y-2.5 text-sm text-onPrimary/75">
                         <li><a href="#about" class="hover:text-glow transition-colors">نبذة عن المشروع</a></li>
                         <li><a href="#units" class="hover:text-glow transition-colors">الوحدات السكنية</a></li>
-                        <li><a href="#location" class="hover:text-glow transition-colors">الموقع والمعالم القريبة</a></li>
+                        <li><a href="#location" class="hover:text-glow transition-colors">الموقع والمعالم القريبة</a>
+                        </li>
                         <li><a href="#partners" class="hover:text-glow transition-colors">شركاء النجاح</a></li>
                         <li><a href="#register" class="hover:text-glow transition-colors">سجل اهتمامك</a></li>
                     </ul>
@@ -847,9 +949,11 @@
     </footer>
 
     <!-- نافذة تأكيد الموافقة قبل إرسال الطلب -->
-    <div id="consent-modal" role="dialog" aria-modal="true" aria-labelledby="consent-modal-title" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-primaryDark/75 backdrop-blur-sm">
+    <div id="consent-modal" role="dialog" aria-modal="true" aria-labelledby="consent-modal-title"
+        class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-primaryDark/75 backdrop-blur-sm">
         <div class="bg-card border border-borderWarm rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative">
-            <button type="button" id="close-consent-btn" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl text-muted hover:text-primary hover:bg-surface flex items-center justify-center transition-colors">
+            <button type="button" id="close-consent-btn" aria-label="إغلاق"
+                class="absolute top-4 left-4 w-9 h-9 rounded-xl text-muted hover:text-primary hover:bg-surface flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
@@ -858,38 +962,48 @@
                     <i data-lucide="shield-check" class="w-6 h-6"></i>
                 </div>
                 <div>
-                    <h3 id="consent-modal-title" class="text-xl font-extrabold text-primary">تأكيد الموافقة قبل الإرسال</h3>
+                    <h3 id="consent-modal-title" class="text-xl font-extrabold text-primary">تأكيد الموافقة قبل الإرسال
+                    </h3>
                     <p class="text-xs text-muted mt-0.5">خطوة أخيرة لإتمام تسجيل اهتمامك</p>
                 </div>
             </div>
 
             <div class="space-y-3 mb-4">
-                <label for="consent-checkbox" class="flex items-start gap-3.5 bg-bg border-2 border-borderWarm hover:border-primary rounded-2xl p-4 cursor-pointer transition-colors">
-                    <input type="checkbox" id="consent-checkbox" class="w-5 h-5 mt-0.5 accent-primary shrink-0 cursor-pointer">
+                <label for="consent-checkbox"
+                    class="flex items-start gap-3.5 bg-bg border-2 border-borderWarm hover:border-primary rounded-2xl p-4 cursor-pointer transition-colors">
+                    <input type="checkbox" id="consent-checkbox"
+                        class="w-5 h-5 mt-0.5 accent-primary shrink-0 cursor-pointer">
                     <span class="text-sm text-ink leading-relaxed font-medium">
-                        أوافق على التواصل معي عبر الهاتف، أو تطبيق واتساب، أو البريد الإلكتروني بخصوص طلبي وتقديم العروض والخدمات التسويقية ذات الصلة.
+                        أوافق على التواصل معي عبر الهاتف، أو تطبيق واتساب، أو البريد الإلكتروني بخصوص طلبي وتقديم العروض
+                        والخدمات التسويقية ذات الصلة.
                     </span>
                 </label>
 
-                <label for="accuracy-checkbox" class="flex items-start gap-3.5 bg-bg border-2 border-borderWarm hover:border-primary rounded-2xl p-4 cursor-pointer transition-colors">
-                    <input type="checkbox" id="accuracy-checkbox" class="w-5 h-5 mt-0.5 accent-primary shrink-0 cursor-pointer">
+                <label for="accuracy-checkbox"
+                    class="flex items-start gap-3.5 bg-bg border-2 border-borderWarm hover:border-primary rounded-2xl p-4 cursor-pointer transition-colors">
+                    <input type="checkbox" id="accuracy-checkbox"
+                        class="w-5 h-5 mt-0.5 accent-primary shrink-0 cursor-pointer">
                     <span class="text-sm text-ink leading-relaxed font-medium">
-                        أقر بأن البيانات المدخلة صحيحة وأتفهم أنه يمكنني إلغاء الاشتراك أو طلب إيقاف الرسائل التسويقية في أي وقت.
+                        أقر بأن البيانات المدخلة صحيحة وأتفهم أنه يمكنني إلغاء الاشتراك أو طلب إيقاف الرسائل التسويقية
+                        في أي وقت.
                     </span>
                 </label>
             </div>
 
-            <div id="consent-error" class="hidden bg-reserved/10 border border-reserved/40 text-reserved text-sm font-semibold px-4 py-3 rounded-xl flex items-center gap-2 mb-4">
+            <div id="consent-error"
+                class="hidden bg-reserved/10 border border-reserved/40 text-reserved text-sm font-semibold px-4 py-3 rounded-xl flex items-center gap-2 mb-4">
                 <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
                 <span id="consent-error-text">يرجى الموافقة على شرط التواصل قبل إرسال الطلب.</span>
             </div>
 
             <div class="flex flex-col sm:flex-row items-center gap-3">
-                <button type="button" id="confirm-submit-btn" disabled class="w-full sm:flex-1 bg-accent hover:bg-accentHover text-onAccent font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-lg shadow-accent/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                <button type="button" id="confirm-submit-btn" disabled
+                    class="w-full sm:flex-1 bg-accent hover:bg-accentHover text-onAccent font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-lg shadow-accent/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                     <span id="confirm-submit-text">تأكيد وإرسال الطلب</span>
                     <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
-                <button type="button" id="cancel-consent-btn" class="w-full sm:w-auto bg-surface hover:bg-borderWarm/50 text-primary font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl transition-colors">
+                <button type="button" id="cancel-consent-btn"
+                    class="w-full sm:w-auto bg-surface hover:bg-borderWarm/50 text-primary font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl transition-colors">
                     إلغاء
                 </button>
             </div>
@@ -1026,7 +1140,7 @@
             }
         });
 
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', function (e) {
             e.preventDefault();
             formError.classList.add('hidden');
 
@@ -1085,7 +1199,7 @@
             openConsentModal();
         });
 
-        confirmSubmitBtn.addEventListener('click', async function() {
+        confirmSubmitBtn.addEventListener('click', async function () {
             if (!pendingSubmission) return;
             if (!areConsentsChecked()) {
                 showConsentError('يرجى الموافقة على جميع الشروط قبل إرسال الطلب.');
@@ -1375,4 +1489,5 @@
         }
     </script>
 </body>
+
 </html>
